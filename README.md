@@ -3,7 +3,7 @@
 
 A 2D precision platformer heavily inspired by *Celeste*, focused on fluid movement, tight challenges, exploration, and mechanical problem-solving.
 
-<img width="550" height="350" alt="image" src="https://github.com/user-attachments/assets/e62a8da2-c614-44cf-a848-0fab97d32f81" /> <img width="550" height="350" alt="image" src="https://github.com/user-attachments/assets/aba964cb-29da-4bed-8018-37d343a7addf" />
+<img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/e62a8da2-c614-44cf-a848-0fab97d32f81" /> <img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/aba964cb-29da-4bed-8018-37d343a7addf" />
 
 
 ---
