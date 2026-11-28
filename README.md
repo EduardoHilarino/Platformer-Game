@@ -1,14 +1,13 @@
-# 🎮 2D Precision Platformer
+# 2D Precision Platformer
 > **Note:** This project was born through **Hack Club Terra** and is currently under active, passionate development! 🚀
 
 A 2D precision platformer heavily inspired by *Celeste*, focused on fluid movement, tight challenges, exploration, and mechanical problem-solving.
 
 <img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/e62a8da2-c614-44cf-a848-0fab97d32f81" /> <img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/aba964cb-29da-4bed-8018-37d343a7addf" />
 
-
 ---
 
-## 📖 About the Game
+## About the Game
 
 The goal sounds simple: **just reach the end of each level!** But don't expect a walk in the park. 
 
@@ -18,7 +17,7 @@ The project is a **work in progress**, with a heavy emphasis on delivering ultra
 
 ---
 
-## 🕹️ Controls
+## Controls
 
 Movement feels free and dynamic! You can **Dash** both on the ground and mid-air. Ready to take it to the next level? Try combining mechanics with precise timing to pull off advanced moves like *Super Jumps* and fly through the stages.
 
@@ -37,25 +36,7 @@ Movement feels free and dynamic! You can **Dash** both on the ground and mid-air
 
 ---
 
-## ⚡ The Movement System
-
-To capture that tight, satisfying "game feel" pioneered by games like *Celeste*, I built a fully customized movement controller from scratch.
-
-### Basic Movement
-*   **Acceleration & Deceleration:** Smooth, physics-based movement with carefully tuned momentum.
-*   **Variable Jump Height:** The height of your jump reacts dynamically to how long you hold the button.
-*   **Coyote Time:** Ever run off a ledge but still wanted to jump? The game gives you a brief fraction of a second extra so you don't drop like a stone.
-*   **Jump Buffering:** Hit the jump button a split second before hitting the ground? The game remembers and triggers the jump the exact frame you land.
-*   **Air Control:** Fine-tune your positioning and course-correct mid-flight.
-
-### Advanced Techniques
-*   **8-Directional Dash:** Dash horizontally, vertically, or diagonally to save yourself or reach hidden spots.
-*   **Super Jump:** Chain mechanics together with precise timing to gain massive momentum.
-*   **Wall Interactions:** Slide down walls slowly, grab hold to catch your breath, or push off with a *Wall Jump* while balancing your stamina.
-
----
-
-## 📥 Installation (Windows Only)
+## Installation (Windows Only)
 
 1.  Head over to the **Releases** tab of this project and download the latest build.
 2.  Extract the `.zip` file wherever you like on your computer.
@@ -66,11 +47,11 @@ To capture that tight, satisfying "game feel" pioneered by games like *Celeste*,
 
 ---
 
-## ❤️ Credits & Acknowledgments
+## Credits & Acknowledgments
 
 *   **Development, Programming, Pixel Art & Level Design:** Eduardo Hilarino dos Santos
 *   **Engine:** GameMaker Studio 2
 *   **Primary Inspiration:** Maddy Thorson and the *Celeste* team.
 *   **Incubator / Support:** Hack Club Terra
 
-Thank you so much for checking out my project and testing it! Feedbacks, bug reports, and thoughts are always highly appreciated. 🎮
+Thank you so much for checking out my project and testing it! Feedbacks, bug reports, and thoughts are always highly appreciated.
