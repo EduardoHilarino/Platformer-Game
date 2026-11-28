@@ -55,52 +55,6 @@ To capture that tight, satisfying "game feel" pioneered by games like *Celeste*,
 
 ---
 
-## 🎨 Visuals & Efeitos (VFX)
-
-Every piece of art—from the character sprites and fluid animations to the tile-based environments—is completely custom-made right inside GameMaker.
-
-No visual effect is just for show; they are designed to give **immediate tactile feedback** to your inputs without cluttering your view:
-
-*   Full animation sets for running, jumping, falling, turning, dashing, and climbing.
-*   **Squash & Stretch** effects to add weight, impact, and elasticity to every movement.
-*   Crisp pixel-art smoke particles when jumping and landing.
-*   Directional dust bursts during Wall Jumps and Wall Slides.
-*   Rastros styles (*dash trails*) to make your bursts of speed look awesome.
-*   Tile environments with random visual variations to make the world feel organic and alive.
-
----
-
-## 🛠️ Built-in Debug HUD
-
-If you love seeing how the gears turn under the hood, hit **F3**. The built-in testing overlay displays real-time telemetry, including:
-
-*   Current movement state machine status.
-*   Exact horizontal and vertical velocity.
-*   Grounded / Airborne status.
-*   Available dash charges.
-*   Active Coyote Time and Jump Buffer frames.
-*   Climbing stamina reserves.
-
----
-
-## 💻 Technical Details
-*   **Engine:** GameMaker Studio 2
-*   **Language:** GML (GameMaker Language)
-*   **Art Style:** 2D Pixel Art
-*   **Genre:** Precision Platformer
-*   **Status:** Work in Progress 🛠️
-
----
-
-## 🚀 Future Plans
-*   More mind-bending levels and custom obstacles.
-*   New interactive environmental mechanics.
-*   Even juicier dash trails and visual polish.
-*   Expanded animation sets and ambient particle effects.
-*   Sound design, audio cues, and background music.
-
----
-
 ## 📥 Installation (Windows Only)
 
 1.  Head over to the **Releases** tab of this project and download the latest build.
