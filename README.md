@@ -1,5 +1,5 @@
 # 2D Precision Platformer
-> **Note:** This project was born through **Hack Club Terra** and is currently under active, passionate development! 🚀
+> **Note:** This project was born through **Hack Club Terra** and is currently under active, passionate development! 
 
 A 2D precision platformer heavily inspired by *Celeste*, focused on fluid movement, tight challenges, exploration, and mechanical problem-solving.
 
@@ -43,7 +43,7 @@ Movement feels free and dynamic! You can **Dash** both on the ground and mid-air
 3.  Open the folder and double-click the game's `.exe` file.
 4.  Have fun!
 
-*(Note: Make sure to keep all the extracted files together in the same folder so the game runs perfectly).*
+> **Note:** Make sure to keep all the extracted files together in the same folder so the game runs perfectly.
 
 ---
 
