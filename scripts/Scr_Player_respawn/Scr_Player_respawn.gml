@@ -49,4 +49,9 @@ function Scr_Player_respawn()
 
         // * Restore Idle Animation *
         Scr_Player_Animation(state);
+		
+		with (Obj_Run_Manager)
+		{
+			run_deaths += 1;
+		}
 }

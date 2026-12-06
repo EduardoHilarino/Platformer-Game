@@ -1,4 +1,15 @@
-// ** 1. Player Core Initialization **
+// ** 1. Default Key Bindings **
+
+	if (!variable_global_exists("key_left")) global.key_left = ord("A");
+	if (!variable_global_exists("key_right")) global.key_right = ord("D");
+	if (!variable_global_exists("key_up")) global.key_up = ord("W");
+	if (!variable_global_exists("key_down")) global.key_down = ord("S");
+
+	if (!variable_global_exists("key_jump")) global.key_jump = vk_space;
+	if (!variable_global_exists("key_dash")) global.key_dash = vk_shift;
+	if (!variable_global_exists("key_grab")) global.key_grab = ord("C");
+
+// ** 2. Player Core Initialization **
 
     // * Fixed Physics Frame Rate *
 		game_set_speed(60, gamespeed_fps);
@@ -47,7 +58,7 @@
 		squash_jump_next = false;
 		squash_was_dashing = false;
 		
-// ** 2. Player Visual Initialization **
+// ** 3. Player Visual Initialization **
 
     // * Initialize Animation State *
 	    state = PlayerState.IDLE;
@@ -66,6 +77,10 @@
 	    core_last_event = core_player.last_event;
 	    core_dash_trail_counter = 0;
 	
+	// * Dash Trail Position *
+		core_dash_trail_last_x = x;
+		core_dash_trail_last_y = y;
+	
 	// * Dust Effects Inicialization *
 		
 	// Running Dust Timer
@@ -76,7 +91,7 @@
 	// Wall Slide Dust Inicialization
 		dust_slide_timer = 0;
 	
-// ** 3. Independent Game Systems **
+// ** 4. Independent Game Systems **
 
 	
 	// * Checkpoint *
@@ -84,7 +99,7 @@
 		respawn_y = y;
 
 	// * Collision Mask *
-		mask_index = Spr_Player_Idle;
+		mask_index = Spr_Player_Idle_old;
 
 	// * Camera *
 		if (!instance_exists(obj_player_pixel))
@@ -95,8 +110,12 @@
 	// * Win *
 		win = false;
 	
-	// * Death System *
+	// ** Death System **
 		is_dead = false;
+		
+	// * Death Transition Settings *
+		death_transition = false;
+		death_flash_active = false;		
 		
 	// ** Movement Debug **
 
@@ -104,4 +123,8 @@
 	    debug_movement = false;
 	    debug_frame = 0;
 	    debug_last_x = x;
+		
+	// ** Dash Particle Settings **
+		dash_gravity = 0;
+		dash_variant = irandom(3);
 

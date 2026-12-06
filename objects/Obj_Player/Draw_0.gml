@@ -1,4 +1,4 @@
-	// ** Player Rendering **
+// ** Player Rendering **
 	
 	// * Get Sprite Foot Position *
 	var _foot_offset = sprite_get_bbox_bottom(sprite_index) - sprite_get_yoffset(sprite_index);

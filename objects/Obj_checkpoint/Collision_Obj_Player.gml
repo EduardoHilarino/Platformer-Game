@@ -1,11 +1,11 @@
 
  if (!Activated) 
  {
-	 // Save the player position on respawn
+	 // * Save the player position on respawn *
 	 other.respawn_x = spawn_x;
 	 other.respawn_y = spawn_y;
 	
-	 // Marks as activated
+	 // * Marks as activated *
 	 Activated = true; 
 	 
 	 show_debug_message("Checkpoint Actived")
