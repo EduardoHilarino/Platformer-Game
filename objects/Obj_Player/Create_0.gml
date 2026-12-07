@@ -97,6 +97,32 @@
 	// * Checkpoint *
 		respawn_x = x;
 		respawn_y = y;
+		
+		if (global.load_pending)
+		{
+			x = global.StatData.save_x;
+			y = global.StatData.save_y
+			
+			respawn_x = global.StatData.save_x;
+			respawn_y = global.StatData.save_y
+			
+			global.load_pending = false;
+		}
+		
+		else
+		{
+			if (global.StatData.save_x == 0 && global.StatData.save_y == 0)
+			{
+				respawn_x = x;
+				respawn_y = y;
+				
+				global.StatData.save_x = x;
+		        global.StatData.save_y = y;
+		        global.StatData.save_rm = room_get_name(room);
+			}
+		}
+		
+		Save_Game(global.current_save_slot);
 
 	// * Collision Mask *
 		mask_index = Spr_Player_Idle_old;

@@ -22,6 +22,12 @@
 		_option_scale = 3.5;
 	}
 	
+	if (menu_page == "save files")
+	{
+		_menu_title = "SAVE FILES";
+		_option_scale = 3.5;
+	}
+	
 // ** Animated Menu Title **
 
 	// * Title Position *
@@ -116,6 +122,11 @@ draw_set_valign(fa_top);
 	}
 
 	if (menu_page == "keybinds")
+	{
+	    _hint_text = "W/S - ENTER - ESC - MOUSE";
+	}
+	
+	if (menu_page == "save files")
 	{
 	    _hint_text = "W/S - ENTER - ESC - MOUSE";
 	}
