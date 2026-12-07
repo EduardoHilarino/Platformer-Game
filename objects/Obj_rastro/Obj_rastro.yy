@@ -10,8 +10,8 @@
   "name":"Obj_rastro",
   "overriddenProperties":[],
   "parent":{
-    "name":"Illumination or Shaders",
-    "path":"folders/Objects/Map/Illumination or Shaders.yy",
+    "name":"Effects",
+    "path":"folders/Objects/Effects.yy",
   },
   "parentObjectId":null,
   "persistent":false,

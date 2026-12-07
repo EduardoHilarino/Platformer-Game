@@ -17,7 +17,7 @@
 // ** 1. Configuration And Initialization **
 
 	// Returns Every Movement Constant Used By The Laboratory
-	function constants()
+ 	function constants()
 	{
 	    return 
 		{
@@ -56,7 +56,7 @@
 	        DashSpeed: 240,
 	        EndDashSpeed: 160,
 	        EndDashUpMult: 0.75,
-	        DashTime: 0.15,
+	        DashTime: 0.17,
 	        DashCooldown: 0.2,
 	        DashRefillCooldown: 0.1,
 	        DashAttackTime: 0.3,
@@ -104,7 +104,6 @@
 	function input_empty()
 	{
 	    return 
-	
 		{
 	        mx: 0,
 	        my: 0,
@@ -183,7 +182,7 @@
 	    if (_v < _target)
 	    {
 	        return min(_v + _amount, _target);
-	    }
+		}
 	
 	    return max(_v - _amount, _target);
 	}
@@ -193,6 +192,7 @@
 	{
 	    var _lo = floor(_v);
 	    var _f = _v - _lo;
+		
 	    if (_f < 0.5)
 	    {
 	        return _lo;
@@ -202,6 +202,7 @@
 	    {
 	        return _lo + 1;
 	    }
+		
 	    return (_lo % 2 == 0) ? _lo : _lo + 1;
 	}
 
@@ -315,16 +316,10 @@
 	        var _top = _platform.bbox_top;
 
 	        // * Check Horizontal Overlap *
-	        var _overlap_x = (
-	            _x + 4 > _left &&
-	            _x - 4 < _right
-	        );
+	        var _overlap_x = (_x + 4 > _left && _x - 4 < _right);
 
 	        // * Check Downward Crossing *
-	        var _crossed_top = (
-	            _old_y <= _top &&
-	            _new_y > _top
-	        );
+	        var _crossed_top = (_old_y <= _top && _new_y > _top);
 
 	        // * Detect Landing *
 	        if (_overlap_x && _crossed_top)
@@ -343,6 +338,7 @@
 	    {
 	        return false;
 	    }
+		
 	    return solid_at(_p, _world, _p.px, _p.py + 1, height(_p)) || oneway_cross(_p, _world, _p.px, _p.py, _p.py + 1);
 	}
 
@@ -416,7 +412,9 @@
 	    _p.vx = (_super ? _p.c.SuperWallJumpH : _p.c.WallJumpHSpeed) * _dir;
 	    _p.vy = _super ? _p.c.SuperWallJumpSpeed : _p.c.JumpSpeed;
 	    _p.var_speed = _p.vy;
+		
 	    normal_begin(_p);
+		
 		_p.jump_fx_id++;
 	    _p.last_event = _super ? "super wall jump" : "wall jump";
 		
@@ -428,6 +426,7 @@
 	{
 	    var _duck = _p.duck;
 	    jump(_p);
+		
 	    _p.vx = _p.c.SuperJumpH * _p.facing;
 	
 	    if (_duck)
@@ -438,7 +437,9 @@
 	    }
 	
 	    _p.var_speed = _p.vy;
+		
 	    normal_begin(_p);
+		
 	    _p.last_event = _duck ? "hyper jump" : "super jump";
 	}
 
@@ -510,7 +511,9 @@
 	    _p.vy = min(_p.vy, _p.c.ClimbHopY);
 	    _p.force_x = 0;
 	    _p.force_timer = _p.c.ClimbHopForceTime;
+		
 	    normal_begin(_p);
+		
 	    _p.last_event = "subiu borda";
 	}
 
@@ -527,11 +530,8 @@
 	// Checks Buffered Dash Input And Dash Availability
 	function can_dash(_p)
 	{
-	    // * Air-Only Dash Availability *
 	    // Preserves The Original Game Rule: One Dash While Airborne
-	    return _p.dash_buffer > 0
-	        && _p.dashes > 0
-	        && _p.dash_cooldown <= 0;
+	    return _p.dash_buffer > 0 && _p.dashes > 0 && _p.dash_cooldown <= 0;
 	}
 
 	// Starts Dash Timers And Clears Previous Movement
@@ -600,6 +600,7 @@
 	        _p.vx *= _p.c.DodgeSlideSpeedMult;
 	        _p.duck = true;
 	    }
+		
 	    _p.dash_pending = false;
 	    _p.last_event = "dash";
 	}
@@ -629,6 +630,7 @@
 	    // * Climb Entry *
 	    var _c = _p.c;
 	    var _stamina = _p.stamina + (_p.wall_boost_timer > 0 ? _c.ClimbJumpCost : 0);
+		
 	    if (_input.grab && _stamina >= _c.ClimbTiredThreshold && !_p.duck && _p.vy >= 0 && sign(_p.vx) != -_p.facing)
 	    {
 	        if (wall_check(_p, _world, _p.facing, _c.ClimbCheckDist))
@@ -636,12 +638,12 @@
 	            climb_begin(_p, _world);
 	            return;
 	        }
+			
 	        if (_input.my < 1)
 	        {
 	            for (var _offset = 1; _offset <= _c.ClimbUpCheckDist; _offset++)
 	            {
-	                if (!solid_at(_p, _world, _p.px, _p.py - _offset, 11) &&
-	                    solid_at(_p, _world, _p.px + _p.facing * _c.ClimbCheckDist, _p.py - _offset, 11))
+	                if (!solid_at(_p, _world, _p.px, _p.py - _offset, 11) && solid_at(_p, _world, _p.px + _p.facing * _c.ClimbCheckDist, _p.py - _offset, 11))
 	                {
 	                    _p.py -= _offset;
 	                    climb_begin(_p, _world);
@@ -650,39 +652,47 @@
 	            }
 	        }
 	    }
+		
 	    // * Dash Entry *
 	    if (can_dash(_p))
 	    {
 	        dash_begin(_p, _world);
 	        return;
 	    }
+		
 	    if (_p.duck)
-	    {
-	        if (_p.grounded && _input.my != 1 && can_stand(_p, _world))
-	        {
-	            _p.duck = false;
-	        }
-	    }
+	    { 
+			if (_p.grounded && _input.my != 1 && can_stand(_p, _world))
+			{
+				_p.duck = false;
+			} 
+		}
+		
 	    else if (_p.grounded && _input.my == 1 && _p.vy >= 0)
-	    {
-	        _p.duck = true;
-	    }
+		{
+			_p.duck = true;
+		}
+
 	    if (_p.duck && _p.grounded)
 	    {
-	        _p.vx = approach(_p.vx, 0, _c.DuckFriction * _dt);
-	    }
+			_p.vx = approach(_p.vx, 0, _c.DuckFriction * _dt);
+		}
+		
 	    else
 	    {
 	        var _mult = (_p.grounded || !_p.use_air_mult) ? 1 : _c.AirMult;
 	        var _rate = (abs(_p.vx) > _c.MaxRun && sign(_p.vx) == _p.move_x) ? _c.RunReduce : _c.RunAccel;
 	        _p.vx = approach(_p.vx, _c.MaxRun * _p.move_x, _rate * _mult * _dt);
 	    }
+		
 	    // * Falling And Gravity *
 	    var _fall_target = (_input.my == 1 && _p.vy >= _c.MaxFall) ? _c.FastMaxFall : _c.MaxFall;
 	    _p.max_fall = approach(_p.max_fall, _fall_target, _c.FastMaxAccel * _dt);
+		
 	    if (!_p.grounded)
 	    {
 	        var _max = _p.max_fall;
+			
 	        if ((_p.move_x == _p.facing ||
 	            (_p.move_x == 0 &&
 	            _input.grab)) &&
@@ -696,20 +706,24 @@
 	            _p.slide_dir = _p.facing;
 	            _max = lerp(_c.MaxFall, _c.WallSlideStartMax, _p.slide_timer / _c.WallSlideTime);
 	        }
+			
 	        var _gm = (_p.use_apex && abs(_p.vy) < _c.HalfGravThreshold && (_input.jump || _p.auto_jump)) ? 0.5 : 1;
 	        _p.vy = approach(_p.vy, _max, _c.Gravity * _gm * _dt);
 	    }
+		
 	    if (_p.var_timer > 0)
 	    {
 	        if (_p.use_var_jump && (_input.jump || _p.auto_jump))
 	        {
 	            _p.vy = min(_p.vy, _p.var_speed);
 	        }
+			
 	        else
 	        {
 	            _p.var_timer = 0;
 	        }
 	    }
+
 	    // * Buffered Jump Execution *
 	    if (_p.jump_buffer > 0)
 	    {
@@ -717,6 +731,7 @@
 	        {
 	            jump(_p);
 	        }
+			
 	        else if (can_stand(_p, _world))
 	        {
 	            for (var _side = 1; _side >= -1; _side -= 2)
@@ -727,10 +742,12 @@
 	                    {
 	                        climb_jump(_p);
 	                    }
+											
 	                    else
 	                    {
 	                        wall_jump(_p, -_side, _p.dash_attack > 0 && _p.dash_x == 0 && _p.dash_y == -1);
 	                    }
+						
 	                    break;
 	                }
 	            }
@@ -745,41 +762,50 @@
 	{
 	    var _c = _p.c;
 	    _p.climb_wait -= _dt;
+		
 	    if (_p.jump_buffer > 0 && can_stand(_p, _world))
 	    {
 	        if (_p.move_x == -_p.facing)
 	        {
 	            wall_jump(_p, -_p.facing, false);
 	        }
+			
 	        else
 	        {
 	            climb_jump(_p);
 	        }
+			
 	        return;
 	    }
+		
 	    if (can_dash(_p))
 	    {
 	        dash_begin(_p, _world);
 	        return;
 	    }
+		
 	    if (!_input.grab)
 	    {
 	        normal_begin(_p);
 	        _p.last_event = "soltou parede";
 	        return;
 	    }
+		
 	    if (!wall_check(_p, _world, _p.facing, 1))
 	    {
 	        if (_p.vy < 0)
 	        {
 	            climb_hop(_p, _world);
 	        }
+			
 	        else
 	        {
 	            normal_begin(_p);
 	        }
+			
 	        return;
 	    }
+		
 	    var _target = 0;
 	    var _try_slip = false;
 		
@@ -789,24 +815,29 @@
 	        if (_input.my == -1)
 	        {
 	            _target = _c.ClimbUpSpeed;
+				
 	            if (solid_at(_p, _world, _p.px, _p.py - 1, 11))
 	            {
 	                if (_p.vy < 0)
 	                {
 	                    _p.vy = 0;
 	                }
+					
 	                _target = 0;
 	                _try_slip = true;
 	            }
+				
 	            else if (slip_check(_p, _world, 0))
 	            {
 	                climb_hop(_p, _world);
 	                return;
 	            }
 	        }
+			
 	        else if (_input.my == 1)
 	        {
 	            _target = _c.ClimbDownSpeed;
+				
 	            if (_p.grounded)
 	            {
 	                if (_p.vy > 0)
@@ -816,36 +847,45 @@
 	                _target = 0;
 	            }
 	        }
-	        else
+	        
+			else
 	        {
 	            _try_slip = true;
 	        }
-	    }
+		}
+		
 	    else
 	    {
 	        _try_slip = true;
 	    }
+		
 	    _p.climb_move = sign(_target);
+		
 	    if (_try_slip && slip_check(_p, _world, 0))
 	    {
 	        _target = _c.ClimbSlipSpeed;
 	    }
+		
 	    _p.vy = approach(_p.vy, _target, _c.ClimbAccel * _dt);
+		
 	    if (_input.my != 1 && _p.vy > 0 && !solid_at(_p, _world, _p.px + _p.facing, _p.py + 1, 11))
 	    {
 	        _p.vy = 0;
 	    }
+		
 	    if (_p.climb_wait <= 0)
 	    {
 	        if (_p.climb_move == -1)
 	        {
 	            _p.stamina -= _c.ClimbUpCost * _dt;
 	        }
+			
 	        else if (_p.climb_move == 0)
 	        {
 	            _p.stamina -= _c.ClimbStillCost * _dt;
 	        }
 	    }
+		
 	    if (_p.stamina <= 0)
 	    {
 	        _p.stamina = 0;
@@ -861,19 +901,20 @@
 	    {
 	        dash_launch(_p, _input);
 	    }
+		
 	    if (_p.dash_x != 0 && _p.dash_y == 0 && _p.use_corrections)
 	    {
 	        for (var _i = 0; _i < array_length(_world.platforms); _i++)
 	        {
 	            var _r = _world.platforms[_i];
-	            if (overlap(_p.px - 4, _p.py - height(_p), 8, height(_p), _r) &&
-	                _p.py - _r.y <= _p.c.DashHJumpThruNudge &&
-	                !solid_at(_p, _world, _p.px, _r.y, height(_p)))
+				
+	            if (overlap(_p.px - 4, _p.py - height(_p), 8, height(_p), _r) && _p.py - _r.y <= _p.c.DashHJumpThruNudge && !solid_at(_p, _world, _p.px, _r.y, height(_p)))
 	            {
 	                _p.py = _r.y;
 	            }
 	        }
 	    }
+		
 	    if (_p.jump_buffer > 0 && can_stand(_p, _world))
 	    {
 	        if (_p.dash_y == 0 && _p.grace > 0)
@@ -881,6 +922,7 @@
 	            super_jump(_p);
 	            return;
 	        }
+
 	        for (var _side = 1; _side >= -1; _side -= 2)
 	        {
 	            if (wall_check(_p, _world, _side, _p.c.WallJumpCheckDist))
@@ -952,6 +994,7 @@
 	    // * Vertical Fractional Movement *
 	    _p.ry += _amount;
 	    var _move = round(_p.ry);
+		
 	    _p.ry -= _move;
 	    var _dir = sign(_move);
 		
@@ -1021,20 +1064,24 @@
 	    _p.last_input = _input;
 	    _p.jump_buffer = _input.jump_pressed ? _p.c.JumpBufferTime : max(0, _p.jump_buffer - _dt);
 	    _p.dash_buffer = _input.dash_pressed ? _p.c.DashBufferTime : max(0, _p.dash_buffer - _dt);
+		
 	    if (_p.freeze > 0)
 	    {
 	        _p.freeze = max(0, _p.freeze - _dt);
 	        return;
 	    }
+		
 	    // * Ground And State Timers *
 	    _p.simulated_time += _dt;
 	    _p.grounded = on_ground(_p, _world);
 	    _p.move_x = _input.mx;
 	    _p.move_y = _input.my;
+		
 	    if (_p.slide_dir != 0)
 	    {
 	        _p.slide_timer = max(0, _p.slide_timer - _dt);
 	    }
+		
 	    _p.slide_dir = 0;
 		
 	    if (_p.wall_boost_timer > 0)
@@ -1162,4 +1209,3 @@
 		
 	    _p.grounded = on_ground(_p, _world);
 	}
-	
