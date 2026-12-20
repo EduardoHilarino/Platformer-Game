@@ -10,5 +10,6 @@ void main()
 
     color.rgb = vec3(0.690, 0, 1);
 
+	
     gl_FragColor = color;
 }

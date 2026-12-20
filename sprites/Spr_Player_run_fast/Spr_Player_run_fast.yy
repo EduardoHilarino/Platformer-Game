@@ -37,8 +37,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Player Sprites",
-    "path":"folders/Sprites/Player Sprites.yy",
+    "name":"Old Animations",
+    "path":"folders/Sprites/Player Sprites/Old Animations.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
