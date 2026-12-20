@@ -1,4 +1,5 @@
-//** Inicialize Game Settings **
+	
+// ** Inicialize Game Settings **
 Scr_Load_Settings();
 global.gui_largura = display_get_gui_width();
 global.gui_altura = display_get_gui_height();
@@ -6,7 +7,8 @@ global.gui_altura = display_get_gui_height();
 // ** Main Menu Settings **
 
 // * Menu Options *
-main_menu_options = [
+main_menu_options = 
+[
 	"Start Game",
 	"Settings",
 	"Quit Game"
@@ -71,7 +73,9 @@ menu_bg_mouse_strength = [
 	
 // * Mouse Moviment *
 menu_bg_mouse_x = 0;
+menu_bg_mouse_y = 0;
 menu_bg_mouse_target_x = 0;
+menu_bg_mouse_target_y = 0;
 menu_bg_mouse_smooth = 0.08;
 	
 // ** Menu Intro Animation **

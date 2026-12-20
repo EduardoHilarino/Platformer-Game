@@ -4,5 +4,5 @@ pos_y -= spd;
 if (pos_y + array_length(credits) * spacing < 0)
 {	
 	display_set_gui_size(global.gui_largura, global.gui_altura);
-	game_end();
+	room_goto(Rm_Main_Menu);
 }

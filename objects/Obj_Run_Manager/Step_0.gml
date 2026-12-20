@@ -1,6 +1,5 @@
-
- // ** Speedrun Timer **
-
+// ** Speedrun Timer **
+	
     if (run_active && !run_finished)
     {
         // * Delta Time In Seconds *
@@ -283,6 +282,7 @@
 	continua = keyboard_check_pressed(vk_enter);
 
 	if (victory_death_finished && continua)
-	{
+	{	
+		room_persistent = false;
 		room_goto_next();
 	}

@@ -29,7 +29,7 @@
 	switch (menu_page)
 	{
 	    case "main":
-
+			room_persistent = false;
 	        menu_options = main_menu_options;
 
 	        menu_options_y = round(_gui_h * 0.43);
@@ -79,7 +79,6 @@
 			
 			menu_options_y = round(_gui_h * 0.43);
 	        menu_spacing = _gui_h * 0.17;
-			
 			break;
 	}
 
@@ -252,11 +251,14 @@
 
 	// * Calculate Mouse Position *
 	var _gui_width = display_get_gui_width();
+	var _gui_height = display_get_gui_height();
 
-	menu_bg_mouse_target_x = clamp((_mx / _gui_width - 0.05) * 2, -1, 1);
+	menu_bg_mouse_target_x = clamp((_mx / _gui_width - 0.5) * 2, -1, 1);
+	menu_bg_mouse_target_y = clamp((_my / _gui_height - 0.5) * 2, -1, 1);
 
 	// * Smooth Background Movement *
 	menu_bg_mouse_x = lerp(menu_bg_mouse_x, menu_bg_mouse_target_x, menu_bg_mouse_smooth);
+	menu_bg_mouse_y = lerp(menu_bg_mouse_y, menu_bg_mouse_target_y, menu_bg_mouse_smooth);
 
 // ** Return To Previous Menu **
 

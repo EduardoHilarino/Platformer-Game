@@ -130,6 +130,7 @@
 	        facing: 1,
 	        duck: false,
 	        grounded: false,
+			support_platform: noone,
 	        move_x: 0,
 	        move_y: 0,
 	        dashes: 1,
@@ -277,11 +278,43 @@
 		var _right = _x + 3;
 		var _bottom = _y - 1;
 		
+		// Verifica os blocos que ainda estão sólidos
+		var _count = instance_number(Obj_LockedDoor);
+		
+		if instance_exists(Obj_LockedDoor)
+		{
+			for (var _i = 0; _i < _count; _i++)
+			{
+			    var _bloco = instance_find(Obj_LockedDoor, _i);
+				var _key = instance_find(Obj_Key, _i);
+
+			    if (!_bloco.finished_unlocking
+			    && _left < _bloco.bbox_right + 1
+			    && _right > _bloco.bbox_left - 1
+			    && _top < _bloco.bbox_bottom + 1
+			    && _bottom > _bloco.bbox_top - 1)
+			    {		
+					if (_key.following)
+					{	
+						_bloco.image_speed = 1;
+						_bloco.unlocking = true;
+						_key.visible = false;
+						_key.image_alpha = 0;
+						_bloco.key_id = _key;
+					}
+					
+			        return true;
+			    }
+			}
+		}
+		
 		// * Solid Tilemap Collision * 
 		if (tile_solid_rect(_world, _left, _top, _right, _bottom))
 		{
 			return true;	
 		}
+		
+		return false;
 	}
 
 	// Checks Whether A Point Is Inside Obj_Solid
@@ -330,7 +363,29 @@
 
 	    return false;
 	}
-
+	
+		// Finds Support of Moving Platforms
+		function moving_platform_find_support(_p)
+		{
+			var _left  = _p.px - 4;
+			var _right  = _p.px + 3;
+			var _count = instance_number(Obj_MovingPlatform);
+		
+			for (var i = 0; i < _count; i++)
+			{
+				var _platform = instance_find(Obj_MovingPlatform, i);
+			
+				if (_right > _platform.bbox_left 
+				 && _left < _platform.bbox_right
+				 && abs(_p.py - _platform.bbox_top) <= 1)
+				{
+					return _platform;
+				}
+			}
+		
+			return noone;
+		}
+	
 	// Checks Ground Contact While Respecting Rising Velocity
 	function on_ground(_p, _world)
 	{
@@ -944,6 +999,7 @@
 	    var _move = round(_p.rx);
 	    _p.rx -= _move;
 	    var _dir = sign(_move);
+		
 	    for (var _step = 0; _step < abs(_move); _step++)
 	    {
 	        if (!solid_at(_p, _world, _p.px + _dir, _p.py, height(_p)))
@@ -951,7 +1007,10 @@
 	            _p.px += _dir;
 	            continue;
 	        }
+			
+			
 	        var _fixed = false;
+			
 	        if (_p.use_corrections && _p.state == "dash" && _p.dash_y == 0 && !_p.duck)
 	        {
 	            for (var _offset = 1; _offset <= _p.c.DashCornerCorrection && !_fixed; _offset++)
@@ -1059,7 +1118,23 @@
 
 	// Advances Timers, States And Collisions By One Fixed Physics Step
 	function tick(_p, _world, _input, _dt)
-	{
+	{	
+		// * Exit if there is TextBox *
+		if (instance_exists(Obj_Text_Box))
+		{	
+			Obj_Player.sprite_index = Spr_Player_Idle;
+			exit;	
+		}
+		
+		// * Moves Player With the Moving Platform *
+		if (_p.grounded && instance_exists(_p.support_platform))
+		{
+			var _platform = _p.support_platform;
+			
+			move_h(_p, _world, _platform.platform_dx);
+			move_v(_p, _world, _platform.platform_dy);
+		}
+		
 	    // * Input Buffers *
 	    _p.last_input = _input;
 	    _p.jump_buffer = _input.jump_pressed ? _p.c.JumpBufferTime : max(0, _p.jump_buffer - _dt);
@@ -1115,15 +1190,65 @@
 		
 	    _p.dash_cooldown = max(0, _p.dash_cooldown - _dt);
 		
-	    if (_p.refill_cooldown > 0)
-	    {
-	        _p.refill_cooldown = max(0, _p.refill_cooldown - _dt);
-	    }
+		var _refill_dash = false;
+		var _crystal_count = instance_number(Obj_Crystal);
+
+		for (var _i = 0; _i < _crystal_count; _i++)
+		{
+		    var _crystal = instance_find(Obj_Crystal, _i);
+
+		    if (_crystal.collected_crystal)
+		    {
+		        _crystal.collected_crystal = false;
+		        _refill_dash = true;
+		    }
+		}
+
+		if (_refill_dash)
+		{
+		    _p.dashes = 1;
+		    _p.refill_cooldown = 0;
+		}
 		
-	    else if (_p.grounded)
-	    {
-	        _p.dashes = 1;
-	    }
+		else if (_p.refill_cooldown > 0)
+		{
+		    _p.refill_cooldown = max(0, _p.refill_cooldown - _dt);
+		}
+		
+		else if (_p.grounded)
+		{
+		    with (Obj_Collectible)
+		    {
+		        if (following)
+		        {
+					var _already_collected = false;
+					
+					for (var i = 0; i < array_length(global.collected_items); i++)
+					{
+						if (global.collected_items[i] == item_id)
+						{
+							_already_collected = true;
+							break;
+						}
+					}
+
+					if (!_already_collected)
+					{
+						array_push(global.collected_items, item_id);
+						global.items += 1;
+					}
+
+		            sprite_index = Spr_Collectible_Collected;
+					following = false;
+					x_to = x;
+					y_to = y;
+					
+					Save_Game(global.current_save_slot);
+		        }
+		    }
+
+		    _p.dashes = 1;
+		}
 		
 	    _p.dash_attack = max(0, _p.dash_attack - _dt);
 	    _p.var_timer = max(0, _p.var_timer - _dt);
@@ -1208,4 +1333,6 @@
 	    }
 		
 	    _p.grounded = on_ground(_p, _world);
+		
+		_p.support_platform = _p.grounded ? moving_platform_find_support(_p) : noone;
 	}

@@ -1,5 +1,7 @@
 // ** Credits Configuration **
 
+	display_set_gui_size(global.gui_largura, global.gui_altura);
+	
 	// * Text Speed *
 	spd = 1;
 	

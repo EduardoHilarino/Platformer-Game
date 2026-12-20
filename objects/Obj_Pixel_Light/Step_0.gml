@@ -1,4 +1,4 @@
-// ** Light Animation **
+ // ** Light Animation **
 
 	// * Update Timer *
 	light_time += delta_time / 1000000;

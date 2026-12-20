@@ -167,9 +167,9 @@
 	shader_set_uniform_f(light_uniform_pos, x, y);
 
 	// * Set Camera Position *
-	shader_set_uniform_f(light_uniform_view_pos, _view_x - 5, _view_y + 70);
+	shader_set_uniform_f(light_uniform_view_pos, _view_x - 5, _view_y + 100);
 
-	// * Set Camera Dimensions *
+	// * Set Camera Dimensions * 
 	shader_set_uniform_f(light_uniform_view_size, _view_w, _view_h);
 
 	// * Set Surface Dimensions *
@@ -179,7 +179,7 @@
 	shader_set_uniform_f(light_uniform_radius, light_radius);
 
 	// * Set Pixel Size *
-	shader_set_uniform_f(light_uniform_pixel_size, light_pixel_size);
+ 	shader_set_uniform_f(light_uniform_pixel_size, light_pixel_size);
 
 	// * Set Intensity *
 	shader_set_uniform_f(light_uniform_intensity, light_intensity);

@@ -40,16 +40,17 @@ for (var i = 0;	i < array_length(menu_bg_layers); i++)
 	var _tile_width = sprite_get_width(_spr) * _scale;
 	var _tile_height = sprite_get_height(_spr) * _scale;	
 	
-	// Layer Position
-	var _y = _view_y + _view_h - _tile_height;
-	
 	// Mouse Movement
-	var _mouse_offset = -menu_bg_mouse_x * menu_bg_mouse_strength[i] * _scale;
+	var _mouse_offset_x = -menu_bg_mouse_x * menu_bg_mouse_strength[i] * _scale;
+	var _mouse_offset_y = -menu_bg_mouse_y * menu_bg_mouse_strength[i] * _scale * 0.5;
+
+	// Layer Position
+	var _y = _view_y + _view_h - _tile_height + _mouse_offset_y;
 	
 	// Draw Repeating Sprites
-	for (var _x = _view_x + _mouse_offset - _tile_width; _x < _view_x + _view_w + _tile_width; _x += _tile_width)
+	for (var _x = _view_x + _mouse_offset_x - _tile_width; _x < _view_x + _view_w + _tile_width; _x += _tile_width)
 	{
-		draw_sprite_ext(_spr, 0, round(_x), round(_y), _scale, _scale, 0, c_white, 1);
+	    draw_sprite_ext(_spr, 0, round(_x), round(_y), _scale, _scale, 0, c_white, 1);
 	}
 }
 

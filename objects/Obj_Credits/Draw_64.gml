@@ -1,4 +1,4 @@
-display_set_gui_size(global.gui_largura, global.gui_altura);
+
 
 var _width = display_get_gui_width();
 
