@@ -49,4 +49,12 @@ function Scr_Player_respawn()
 
         // * Restore Idle Animation *
         Scr_Player_Animation(state);
+		
+		with (Obj_Run_Manager)
+		{
+			run_deaths += 1;
+			global.deaths++;
+		}
+		
+		Save_Game(global.current_save_slot);
 }

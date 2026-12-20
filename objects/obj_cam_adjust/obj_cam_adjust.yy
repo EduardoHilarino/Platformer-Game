@@ -1,7 +1,9 @@
 {
   "$GMObject":"",
   "%Name":"obj_cam_adjust",
-  "eventList":[],
+  "eventList":[
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+  ],
   "managed":true,
   "name":"obj_cam_adjust",
   "overriddenProperties":[],
@@ -39,5 +41,5 @@
     "path":"sprites/spr_cam_adjust/spr_cam_adjust.yy",
   },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }

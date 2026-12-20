@@ -1,5 +1,13 @@
 // ** 1. Player Life State **
+	
+	// * Death Transition Control *
+	// Block Player Updates
+	if (death_transition)
+    {
+        exit;
+    }
 
+	
     // * Suspend Physics During Death And Victory *
     // Existing Animation End And Respawn Events Can Continue Running
     if (state == PlayerState.DEATH || state == PlayerState.WIN)
@@ -12,19 +20,19 @@
     // * Horizontal And Vertical Input *
     var _input = input_empty();
 
-    _input.mx = keyboard_check(ord("D")) - keyboard_check(ord("A"));
-    _input.my = keyboard_check(ord("S")) - keyboard_check(ord("W"));
+    _input.mx = keyboard_check(global.key_right) - keyboard_check(global.key_left);
+    _input.my = keyboard_check(global.key_down) - keyboard_check(global.key_up);
 
     // * Jump Input *
-    _input.jump = keyboard_check(vk_space);
-    _input.jump_pressed = keyboard_check_pressed(vk_space);
+    _input.jump = keyboard_check(global.key_jump);
+    _input.jump_pressed = keyboard_check_pressed(global.key_jump);
 
     // * Air Dash Input *
     // Reject Ground Input Instead Of Buffering A Dash For The Next Jump
-    _input.dash_pressed = keyboard_check_pressed(vk_shift);
+    _input.dash_pressed = keyboard_check_pressed(global.key_dash);
 
     // * Climb Input *
-    _input.grab = keyboard_check(ord("C"));
+    _input.grab = keyboard_check(global.key_grab);
 
 // ** 3. Player Physics **
 
@@ -73,9 +81,9 @@
 				dust_run_timer = (abs(core_player.vx) > 85) ? 6 : 9;
 				
 				// Running Dust Particles
-				repeat (irandom_range(2, 3))	
+				repeat (irandom_range(1, 2))	
 				{
-					Scr_Spawn_Dust(core_player.px - sign(core_player.vx) * 3, core_player.py - 1, 1, irandom_range(0.45, 0.65));
+					Scr_Spawn_Dust(core_player.px - sign(core_player.vx) * 3, core_player.py - 1, 1, random_range(0.35, 0.45), core_player.vx);
 				}
 			}
 		}	
@@ -83,6 +91,15 @@
 		else
 		{
 			dust_run_timer = 0;	
+		}
+		
+		// Breaking Dust
+		
+		// Detect Breaking
+		if (core_player.grounded && core_player.state == "normal" && abs(_previous_vx) >= 60 && abs(core_player.vx) < 60 && sign(_previous_vx) != _input.mx)
+		{
+			// Spawn Breaking Dust
+			Scr_Spawn_Dust(core_player.px - sign(_previous_vx) * 3, core_player.py - 1, 2, random_range(0.5, 0.65), _previous_vx);
 		}
 		
 		// Jumping Dust
@@ -115,9 +132,9 @@
 		
 		dust_last_jump_id = core_player.jump_fx_id;
 		
-		// Wall Slide Dust
+		// Wall Sliding Dust
 		
-		// Detect Wall Slide
+		// Detect Wall Sliding
 		var _wall_sliding = 
 		core_player.state == "normal" &&
 		!core_player.grounded &&
@@ -292,10 +309,7 @@
 	}
 
 	// * Detect Movement Events *
-	var _jump_started =
-	    squash_was_grounded
-	    && !core_player.grounded
-	    && core_player.vy < -35;
+	var _jump_started = squash_was_grounded && !core_player.grounded && core_player.vy < -35;
 
 	var _landed = !squash_was_grounded && core_player.grounded && _previous_vy > 40;
 
@@ -388,85 +402,134 @@
 	
 // ** 5. Dash Effects **
 
-    // * Detect Dash Launch *
-    if (core_last_event != core_player.last_event)
-    {
-        if (core_player.last_event == "dash")
-        {
-            // Dash Particles
-            // Create dash particle burst
-            repeat (10)
-            {	
-				// Dash Direction
-				var _dx = core_player.dash_x;
-				var _dy = core_player.dash_y;
-				
-				// Perperdicular Direction
-				var _side_x = -_dy;
-				var _side_y = _dx;
-				
-				// Random spread
-				var _spread = random_range(-0.25, 0.25);
-                var _speed = random_range(0.8, 2);
-				
-				// Random Spawn offset
-				var _offset = random_range(-2, 2);
-				
-                // Random spawn position
-                var _px = x + _side_x * _offset;
-                var _py = y + 5 + _side_y * _offset;
-						
-                // Create Particle
-                var _particle = instance_create_layer(_px, _py, "Particles", Obj_Particle);
+	// * Detect Dash Launch *
+	if (core_last_event != core_player.last_event)
+	{
+	    if (core_player.last_event == "dash")
+	    {
+	        // Remove Previous Dash Line
+	        with (Obj_Dash_Line)
+	        {
+	            instance_destroy();
+	        }
 
-                // Particle type
-                _particle.particle_type = 1;
+	        // * Dash Direction *
+	        var _dx = core_player.dash_x;
+	        var _dy = core_player.dash_y;
 
-                // Move opposite to dash
-                _particle.hsp = (_dx + _side_x * _spread) * _speed;
-                _particle.vsp = (_dy + _side_y * _spread) * _speed;
+	        // * Create Single Dash Line *
 
-                // Lifetime
-                _particle.life = irandom_range(75, 110);
-                _particle.max_life = _particle.life;
+	        // * Player Sprite Bounds *
+	        var _spr = sprite_index;
 
-                // Appareance
-                _particle.particle_color = make_colour_rgb(176, 0, 255 );
-                _particle.particle_alpha = 1;
+	        var _bbox_center_x = (sprite_get_bbox_left(_spr) + sprite_get_bbox_right(_spr)) * 0.5;
+	        var _bbox_center_y = (sprite_get_bbox_top(_spr) + sprite_get_bbox_bottom(_spr)) * 0.5;
 
-                // Slow down
-                _particle.friction_amount = 0.95;
-            }
+	        // * Sprite Origin *
+	        var _origin_x = sprite_get_xoffset(_spr);
+	        var _origin_y = sprite_get_yoffset(_spr);
 
-            audio_play_sound(Snd_dash, 0, false, 0.3, 0, random_range(0.7, 2));
-            instance_create_layer(x, y, "Entitys", Obj_shake);
-        }
+	        // * Squash & Stretch Foot Compensation *
+	        var _foot_offset = sprite_get_bbox_bottom(_spr) - _origin_y;
+	        var _visual_y = y + _foot_offset * (1 - image_yscale);
 
-        core_last_event = core_player.last_event;
-    }
+	        // * Player Visual Center *
+	        var _center_x = x + (_bbox_center_x - _origin_x) * image_xscale;
+	        var _center_y = _visual_y + (_bbox_center_y - _origin_y) * image_yscale;
 
-    // * Create Dash Trail *
-    if (core_player.state == "dash" && !core_player.dash_pending)
-    {	
-		// Increase trail counter
-        core_dash_trail_counter += 1;
-		
-		// Create one trail every three frames, starting at frame one
-        if ((core_dash_trail_counter - 1) mod 3 == 0)
-        {
-            var _rast = instance_create_layer(x, y, "Effects", Obj_rastro);
+	        // * Dash Line Offset *
+	        var _line_offset = 14;
 
-            _rast.image_xscale = image_xscale;
-            _rast.sprite_index = sprite_index;
-            _rast.image_index = image_index;
-            _rast.image_speed = 0;
-        }
-    }
-	
-    else
-    {
-        core_dash_trail_counter = 0;
-    }
+	        // * Create Dash Line *
+	        var _dash_line = instance_create_layer(round(_center_x + _dx * _line_offset), round(_center_y + _dy * _line_offset), "Effects", Obj_Dash_Line);
+
+	        // * Dash Direction *
+	        _dash_line.dash_dir_x = _dx;
+	        _dash_line.dash_dir_y = _dy;
+
+	        // Dash Particles
+			// Create dash particle burst
+			if (global.particles_enabled)
+			{	
+				repeat (10)
+				{
+				    // Perperdicular Direction
+				    var _side_x = -_dy;
+				    var _side_y = _dx;
+
+				    // Random spread
+				    var _spread = random_range(-0.15, 0.15);
+				    var _speed = random_range(0.5, 1.5);
+
+				    // Random Spawn offset
+				    var _offset = random_range(-1.3, 1.3);
+
+				    // Random spawn position
+				    var _px = x + _side_x * _offset;
+				    var _py = y + 5 + _side_y * _offset;
+
+				    // Create Particle
+				    var _particle = instance_create_layer(_px, _py, "Particles", Obj_Particle);
+
+				    // Particle type
+				    _particle.particle_type = 1;
+
+				    // Move opposite to dash
+				    _particle.hsp = (_dx + _side_x * _spread) * _speed;
+				    _particle.vsp = (_dy + _side_y * _spread) * _speed;
+
+				    // Lifetime
+				    _particle.life = irandom_range(75, 110);
+				    _particle.max_life = _particle.life;
+
+				    // Appareance
+				    _particle.particle_color = make_colour_rgb(176, 0, 255);
+				    _particle.particle_alpha = 1;
+
+				    // Slow down
+				    _particle.friction_amount = 0.97;
+				}
+			}
+			
+	        audio_play_sound(Snd_dash, 0, false, 0.3, 0, random_range(0.7, 2));
+	        instance_create_layer(x, y, "Entitys", Obj_shake);
+	    }
+
+	    core_last_event = core_player.last_event;
+	}
+
+	// * Create Dash Trail *
+	if (core_player.state == "dash" && !core_player.dash_pending)
+	{
+	    // Increase trail counter
+	    core_dash_trail_counter += 1;
+
+	    // Distance Between Trails
+	    var _trail_spacing = 16;
+
+	    // Distance From Last Trail
+	    var _trail_distance = point_distance(x, y, core_dash_trail_last_x, core_dash_trail_last_y);
+
+	    // Create First Trail Immediately, Then Use Distance
+	    if (core_dash_trail_counter == 1 || _trail_distance >= _trail_spacing)
+	    {
+	        var _rast = instance_create_layer(x, y, "Effects", Obj_rastro);
+
+	        _rast.image_xscale = image_xscale;
+	        _rast.sprite_index = sprite_index;
+	        _rast.image_index = image_index;
+	        _rast.image_speed = 0;
+
+	        // Save Last Trail Position
+	        core_dash_trail_last_x = x;
+	        core_dash_trail_last_y = y;
+	    }
+	}
+
+	else
+	{
+	    core_dash_trail_counter = 0;
+	}
 
 // ** 6. Independent Game Systems **
 
@@ -507,7 +570,6 @@
 	if (win)
 	{
 		state = PlayerState.WIN;	
-		
-		sprite_index = Spr_Player_win
+		image_speed = 0;
 
 	}

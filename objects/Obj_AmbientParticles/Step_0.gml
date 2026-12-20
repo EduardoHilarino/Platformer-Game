@@ -1,3 +1,11 @@
+// ** Particle Settings **
+
+if (!global.particles_enabled)
+{
+    exit;
+}
+
+
 // ** 1. Update Spawn Timer
 spawn_timer--;
 

@@ -1,6 +1,6 @@
  // Setar as variaveis
 	
-	
+
 	
 	// Administra a camera
 	cam = view_camera[0];
