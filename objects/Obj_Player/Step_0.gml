@@ -20,19 +20,19 @@
     // * Horizontal And Vertical Input *
     var _input = input_empty();
 
-    _input.mx = keyboard_check(ord("D")) - keyboard_check(ord("A"));
-    _input.my = keyboard_check(ord("S")) - keyboard_check(ord("W"));
+    _input.mx = keyboard_check(global.key_right) - keyboard_check(global.key_left);
+    _input.my = keyboard_check(global.key_down) - keyboard_check(global.key_up);
 
     // * Jump Input *
-    _input.jump = keyboard_check(vk_space);
-    _input.jump_pressed = keyboard_check_pressed(vk_space);
+    _input.jump = keyboard_check(global.key_jump);
+    _input.jump_pressed = keyboard_check_pressed(global.key_jump);
 
     // * Air Dash Input *
     // Reject Ground Input Instead Of Buffering A Dash For The Next Jump
-    _input.dash_pressed = keyboard_check_pressed(vk_shift);
+    _input.dash_pressed = keyboard_check_pressed(global.key_dash);
 
     // * Climb Input *
-    _input.grab = keyboard_check(ord("C"));
+    _input.grab = keyboard_check(global.key_grab);
 
 // ** 3. Player Physics **
 
@@ -309,10 +309,7 @@
 	}
 
 	// * Detect Movement Events *
-	var _jump_started =
-	    squash_was_grounded
-	    && !core_player.grounded
-	    && core_player.vy < -35;
+	var _jump_started = squash_was_grounded && !core_player.grounded && core_player.vy < -35;
 
 	var _landed = !squash_was_grounded && core_player.grounded && _previous_vy > 40;
 
@@ -452,49 +449,48 @@
 
 	        // Dash Particles
 			// Create dash particle burst
-			repeat (10)
-			{
-			    // Dash Direction
-			    var _dx = core_player.dash_x;
-			    var _dy = core_player.dash_y;
+			if (global.particles_enabled)
+			{	
+				repeat (10)
+				{
+				    // Perperdicular Direction
+				    var _side_x = -_dy;
+				    var _side_y = _dx;
 
-			    // Perperdicular Direction
-			    var _side_x = -_dy;
-			    var _side_y = _dx;
+				    // Random spread
+				    var _spread = random_range(-0.15, 0.15);
+				    var _speed = random_range(0.5, 1.5);
 
-			    // Random spread
-			    var _spread = random_range(-0.15, 0.15);
-			    var _speed = random_range(0.5, 1.5);
+				    // Random Spawn offset
+				    var _offset = random_range(-1.3, 1.3);
 
-			    // Random Spawn offset
-			    var _offset = random_range(-1.3, 1.3);
+				    // Random spawn position
+				    var _px = x + _side_x * _offset;
+				    var _py = y + 5 + _side_y * _offset;
 
-			    // Random spawn position
-			    var _px = x + _side_x * _offset;
-			    var _py = y + 5 + _side_y * _offset;
+				    // Create Particle
+				    var _particle = instance_create_layer(_px, _py, "Particles", Obj_Particle);
 
-			    // Create Particle
-			    var _particle = instance_create_layer(_px, _py, "Particles", Obj_Particle);
+				    // Particle type
+				    _particle.particle_type = 1;
 
-			    // Particle type
-			    _particle.particle_type = 1;
+				    // Move opposite to dash
+				    _particle.hsp = (_dx + _side_x * _spread) * _speed;
+				    _particle.vsp = (_dy + _side_y * _spread) * _speed;
 
-			    // Move opposite to dash
-			    _particle.hsp = (_dx + _side_x * _spread) * _speed;
-			    _particle.vsp = (_dy + _side_y * _spread) * _speed;
+				    // Lifetime
+				    _particle.life = irandom_range(75, 110);
+				    _particle.max_life = _particle.life;
 
-			    // Lifetime
-			    _particle.life = irandom_range(75, 110);
-			    _particle.max_life = _particle.life;
+				    // Appareance
+				    _particle.particle_color = make_colour_rgb(176, 0, 255);
+				    _particle.particle_alpha = 1;
 
-			    // Appareance
-			    _particle.particle_color = make_colour_rgb(176, 0, 255);
-			    _particle.particle_alpha = 1;
-
-			    // Slow down
-			    _particle.friction_amount = 0.97;
+				    // Slow down
+				    _particle.friction_amount = 0.97;
+				}
 			}
-
+			
 	        audio_play_sound(Snd_dash, 0, false, 0.3, 0, random_range(0.7, 2));
 	        instance_create_layer(x, y, "Entitys", Obj_shake);
 	    }
@@ -574,7 +570,6 @@
 	if (win)
 	{
 		state = PlayerState.WIN;	
-		
-		sprite_index = Spr_Player_win
+		image_speed = 0;
 
 	}

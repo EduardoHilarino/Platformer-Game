@@ -6,7 +6,7 @@
   "name":"Scr_string_pad",
   "parent":{
     "name":"Utilities",
-    "path":"folders/Scripts/Player/Utilities.yy",
+    "path":"folders/Scripts/Utilities.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

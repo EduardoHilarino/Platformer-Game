@@ -1,7 +1,7 @@
 // ** Death Particle Animation **
 
     // * Particle Sprite *
-    var _particle_spr = Spr_Player_death_particles;
+    var _particle_spr = Spr_Player_Death_Particles;
 
     // * Total Animation Frames *
     var _particle_frames = max(1, sprite_get_number(_particle_spr));

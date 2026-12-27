@@ -1,4 +1,4 @@
-// ** Mosaic Transition **
+ // ** Mosaic Transition **
 
     // * Sprite Settings *
     var _spr = Spr_Transition;
@@ -79,7 +79,7 @@
 if (transition_phase == 2)
 {
     // * Particle Sprite *
-    var _particle_spr = Spr_Player_death_particles;
+    var _particle_spr = Spr_Player_Death_Particles;
 
     // * Total Animation Frames *
     var _particle_frames = max(1, sprite_get_number(_particle_spr));

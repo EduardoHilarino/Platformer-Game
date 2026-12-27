@@ -10,8 +10,8 @@
   "name":"Obj_AmbientParticles",
   "overriddenProperties":[],
   "parent":{
-    "name":"Illumination or Shaders",
-    "path":"folders/Objects/Map/Illumination or Shaders.yy",
+    "name":"Particles",
+    "path":"folders/Objects/Particles.yy",
   },
   "parentObjectId":null,
   "persistent":false,

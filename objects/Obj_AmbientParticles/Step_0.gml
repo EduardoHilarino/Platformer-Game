@@ -1,3 +1,11 @@
+// ** Particle Settings **
+
+if (!global.particles_enabled)
+{
+    exit;
+}
+
+
 // ** 1. Update Spawn Timer
 spawn_timer--;
 
@@ -40,7 +48,7 @@ if (spawn_timer <= 0)
 		
 		// Appareance
 		_particle.particle_color = c_white;
-		_particle.particle_alpha = random_range(0.2, 0.5);
+		_particle.particle_alpha = random_range(0.6, 0.8);
 		
 		// No Friction
 		_particle.friction_amount = 1;

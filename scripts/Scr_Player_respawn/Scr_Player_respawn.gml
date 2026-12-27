@@ -52,6 +52,9 @@ function Scr_Player_respawn()
 		
 		with (Obj_Run_Manager)
 		{
-			run_deaths ++;
+			run_deaths += 1;
+			global.deaths++;
 		}
+		
+		Save_Game(global.current_save_slot);
 }

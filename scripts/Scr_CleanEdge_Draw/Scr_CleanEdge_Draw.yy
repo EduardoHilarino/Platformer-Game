@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"Scr_CleanEdge_Draw",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"Scr_CleanEdge_Draw",
+  "parent":{
+    "name":"Utilities",
+    "path":"folders/Scripts/Utilities.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

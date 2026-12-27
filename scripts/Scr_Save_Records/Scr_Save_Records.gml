@@ -45,8 +45,8 @@ function Scr_Save_Records()
 	{
 		ini_open("records.ini");
 		
-		ini_write_real("Records", "BestTime", _manager.best_time);
-		ini_write_real("Records", "BestDeaths", _manager.best_deaths);
+		ini_write_real(room_get_name(current_room) + "Records", "BestTime", _manager.best_time);
+		ini_write_real(room_get_name(current_room) + "Records", "BestDeaths", _manager.best_deaths);
 		
 		ini_close();	
 	}

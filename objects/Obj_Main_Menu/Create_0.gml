@@ -1,13 +1,32 @@
+	
+// ** Inicialize Game Settings **
+Scr_Load_Settings();
+global.gui_largura = display_get_gui_width();
+global.gui_altura = display_get_gui_height();
+
 // ** Main Menu Settings **
 
 // * Menu Options *
-menu_options = [
+main_menu_options = 
+[
 	"Start Game",
+	"Settings",
 	"Quit Game"
 ];
 
+menu_page = "main";
+menu_options = main_menu_options;
+
 // * Menu Seletion *
 menu_index = 0;
+
+// * Key Binding Settings *
+menu_waiting_for_key = false;
+menu_rebind_index = -1;
+
+// * Key Binding Messages *
+menu_key_message = ""
+menu_key_message_time = 0;
 
 // * Menu Appearance *
 menu_spacing = 150;
@@ -36,10 +55,7 @@ menu_last_mouse_y = device_mouse_y_to_gui(0);
 menu_anim = 0;
 
 
-global.font_main = font_add_sprite_ext(spr_main_font, "!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~çõóôáãé✅✖ ", true, 2);
-draw_set_font(global.font_main);
-
-// ** Parallax Background Layers **
+// ** Parallax Background Layers ** 
 
 // * Animation Timer *
 menu_bg_time = 0;
@@ -51,9 +67,16 @@ menu_bg_layers = [
 	Spr_Menu_background_3
 ]
 
-// * Layer Speeds *
-menu_bg_speeds = [
-	3, 7, 12 ];
+// * Mouse Movement Strength *
+menu_bg_mouse_strength = [
+	6, 12, 20 ];
+	
+// * Mouse Moviment *
+menu_bg_mouse_x = 0;
+menu_bg_mouse_y = 0;
+menu_bg_mouse_target_x = 0;
+menu_bg_mouse_target_y = 0;
+menu_bg_mouse_smooth = 0.08;
 	
 // ** Menu Intro Animation **
 

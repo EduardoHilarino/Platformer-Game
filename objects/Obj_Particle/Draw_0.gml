@@ -1,7 +1,7 @@
 // ** Dash Particle Draw **
 if (particle_type == 3)
 {
-    var _fade = clamp(life / max(1, max_life), 0, 1);
+    var _fade = clamp(life / max(1, max_life * 2), 0, 1);
 
     draw_set_alpha(particle_alpha * _fade);
     draw_set_color(particle_color);

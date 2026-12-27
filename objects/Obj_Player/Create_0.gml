@@ -1,4 +1,15 @@
-// ** 1. Player Core Initialization **
+// ** 1. Default Key Bindings **
+
+	if (!variable_global_exists("key_left")) global.key_left = ord("A");
+	if (!variable_global_exists("key_right")) global.key_right = ord("D");
+	if (!variable_global_exists("key_up")) global.key_up = ord("W");
+	if (!variable_global_exists("key_down")) global.key_down = ord("S");
+
+	if (!variable_global_exists("key_jump")) global.key_jump = vk_space;
+	if (!variable_global_exists("key_dash")) global.key_dash = vk_shift;
+	if (!variable_global_exists("key_grab")) global.key_grab = ord("C");
+
+// ** 2. Player Core Initialization **
 
     // * Fixed Physics Frame Rate *
 		game_set_speed(60, gamespeed_fps);
@@ -10,7 +21,7 @@
 
     // * Initialize The Core Physics Controller *
 		var _solid_layer = layer_get_id("Solid");
-		
+ 		
 		if (_solid_layer == -1)
 		{
 			show_error("Tile Layer 'Solid' was not found!", true);
@@ -47,7 +58,7 @@
 		squash_jump_next = false;
 		squash_was_dashing = false;
 		
-// ** 2. Player Visual Initialization **
+// ** 3. Player Visual Initialization **
 
     // * Initialize Animation State *
 	    state = PlayerState.IDLE;
@@ -80,15 +91,17 @@
 	// Wall Slide Dust Inicialization
 		dust_slide_timer = 0;
 	
-// ** 3. Independent Game Systems **
+// ** 4. Independent Game Systems **
 
 	
 	// * Checkpoint *
 		respawn_x = x;
 		respawn_y = y;
+		
+		Save_Game(global.current_save_slot);
 
 	// * Collision Mask *
-		mask_index = Spr_Player_Idle;
+		mask_index = Spr_Player_Idle_old;
 
 	// * Camera *
 		if (!instance_exists(obj_player_pixel))

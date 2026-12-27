@@ -35,9 +35,9 @@
 // ** Death Particle Timing **
 
 	// * Particle Animation Duration *
-		particle_duration = sprite_get_number(Spr_Player_death_particles) / sprite_get_speed(Spr_Player_death_particles);
+		particle_duration = sprite_get_number(Spr_Player_Death_Particles) / sprite_get_speed(Spr_Player_Death_Particles);
 
-		if (sprite_get_speed_type(Spr_Player_death_particles) == spritespeed_framespergameframe)
+		if (sprite_get_speed_type(Spr_Player_Death_Particles) == spritespeed_framespergameframe)
 		{
 		    particle_duration /= game_get_speed(gamespeed_fps);
 		}

@@ -4,11 +4,5 @@
 	
 	// Seta o ajuste atual
 	
-	global.cur_adjust = collision_point(
-	    x,
-	    y,
-	    obj_cam_adjust,
-	    false,
-	    true
-	);
+	global.cur_adjust = collision_point(x, y, obj_cam_adjust, false, true);
 	 

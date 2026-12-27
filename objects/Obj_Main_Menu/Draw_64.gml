@@ -1,63 +1,40 @@
-// ** Main Menu Drawing **
-
+ // ** Main Menu Drawing **
+		
 	// * GUI Dimensions *
 	var _gui_w = display_get_gui_width();
 	var _gui_h = display_get_gui_height();
 
 	var _cx = _gui_w * 0.5;
-
-// ** Menu Background **
-
-	// * GUI Dimensions *
-	var _gw = display_get_gui_width();
-	var _gh = display_get_gui_height();
 	
-	// * Pixel Art Scale *
-	var _scale = max(1, floor(_gh / 240));
+	// * Menu Title *
+	var _menu_title = "";
+	var _option_scale = option_scale;
 	
-	// * Reset Draw	Settings *
-	draw_set_color(c_white);
-	draw_set_alpha(1);
-			
-// ** Sky Background **
-	
-	// * Draw Sky *
-	draw_sprite_stretched(Spr_Menu_background, 0, 0, 0, _gw, _gh);
-	
-	// ** Montain Layers **
-	
-	// * Draw Each Layer *
-	for (var i = 0; i < array_length(menu_bg_layers); i++)
+	if (menu_page == "settings")
 	{
-		// * Get Layer Sprite *
-		var _spr = menu_bg_layers[i];
-		
-		// * Sprite	Dimensions *
-		var _tile_width = sprite_get_width(_spr) * _scale;
-		var _tile_height = sprite_get_height(_spr) * _scale;
-		
-		// * Layer Position *
-		var _y = _gh - _tile_height;
-		
-		// * Horizontal Movement *
-		var _scroll = (menu_bg_time * menu_bg_speeds[i] * _scale) mod _tile_width;	
-		
-		// * Draw Repeating Sprites *
-		for (var _x = -_scroll; _x < _gw; _x += _tile_width)
-		{	
-			draw_sprite_ext(_spr, 0, round(_x), round(_y), _scale, _scale, 0, c_white, 1);
-		}	
+		_menu_title = "SETTINGS";
+		_option_scale = 4;
+	}
+	 
+	if (menu_page == "keybinds")
+	{
+		_menu_title = "KEYBINDS";
+		_option_scale = 3.5;
 	}
 	
-	// * Reset Draw	Settings *
-	draw_set_color(c_white);
-	draw_set_alpha(1);
+	if (menu_page == "save files")
+	{
+		_menu_title = "SAVE FILES";
+		_option_scale = 3.5;
+	}
 	
 // ** Animated Menu Title **
 
 	// * Title Position *
 	var _title_y = round(menu_title_y + sin(menu_anim) * 2);
-	
+	var _x = display_get_gui_width() / 2;
+	var _main_title_y = round(menu_title_y + sin(menu_anim) * 2 + 140);
+	 
 	// * Text Alignment *
 	draw_set_halign(fa_center);
 	draw_set_valign(fa_middle);
@@ -65,23 +42,31 @@
 	// * Title Shadow *
 	draw_set_colour(make_colour_rgb(88, 60, 135));
 	
-	draw_text_transformed(_cx + 2, _title_y + 2, "MAIN MENU", title_scale, title_scale, 0);
+	draw_text_transformed(_cx + 2, _title_y + 2, _menu_title, title_scale, title_scale, 0);
 	
 	// * Main Title *
 	draw_set_color(c_white);
 	
-	draw_text_transformed(_cx, _title_y, "MAIN MENU", title_scale, title_scale, 0);
+	if (menu_page == "main")
+	{	
+		draw_sprite_ext(Spr_logo, 0, _x + 4, _main_title_y + 4, 6, 6, 0, make_colour_rgb(88, 60, 135), 1);
+		draw_sprite_ext(Spr_logo, 0, _x, _main_title_y, 6, 6, 0, c_white, 1);
+	}
+	
+	draw_text_transformed(_cx, _title_y, _menu_title, title_scale, title_scale, 0);
 
 // ** Menu Selection Visuals **
 
 	// * Panel Dimensions *
-	var _panel_half = min(180, max(90, display_get_gui_width() * 0.3));
+	var _panel_half = (menu_page == "keybinds") ? min(360, max(180, _gui_w * 0.42)) : min(180, max(90, _gui_w * 0.3));
 	
 	var _panel_x1 = round(_cx - _panel_half);
 	var _panel_x2 = round(_cx + _panel_half);
 	
 	var _panel_y1 = round(menu_indicator_y - menu_spacing * 0.45);
 	var _panel_y2 = round(menu_indicator_y + menu_spacing * 0.45);
+	
+	var _sel_option_scale = round(_option_scale / 0.80);
 	
 	// * Panel Shadow *
 	draw_set_color(c_black);
@@ -98,6 +83,7 @@
 	draw_set_alpha(1);
 	draw_set_color(c_white);
 	
+	
 // * Draw Menu Options *
 for (var i = 0; i < array_length(menu_options); i ++)
 {
@@ -106,13 +92,13 @@ for (var i = 0; i < array_length(menu_options); i ++)
 	if (i == menu_index)
 	{
 		draw_set_color(menu_selected_color);
-		draw_text_transformed(_cx, _y, "> " + menu_options[i] + " <", option_scale, option_scale, 0);
+		draw_text_transformed(_cx, _y, "> " + menu_options[i] + " <",  _sel_option_scale, _sel_option_scale, 0);
 	}
 	
 	else
 	{
 		draw_set_color(menu_color);
-		draw_text_transformed(_cx, _y, menu_options[i], option_scale, option_scale, 0);
+		draw_text_transformed(_cx, _y, menu_options[i], _option_scale, _option_scale, 0);
 	}
 }
 
@@ -122,14 +108,37 @@ draw_set_halign(fa_left);
 draw_set_valign(fa_top);
 
 // ** Animated Controls Hint **
-	
+
 	// * Hint Position *
-	var _hint_x = display_get_gui_width() * 0.5;
-	var _hint_y = display_get_gui_height() - 18;
+	var _hint_x = _gui_w * 0.5;
+	var _hint_y = _gui_h - 18;
+
+	// * Hint Text *
+	var _hint_text = "W/S - ENTER - MOUSE";
+
+	if (menu_page == "settings")
+	{
+	    _hint_text = "W/S - ENTER - ESC - MOUSE";
+	}
+
+	if (menu_page == "keybinds")
+	{
+	    _hint_text = "W/S - ENTER - ESC - MOUSE";
+	}
 	
+	if (menu_page == "save files")
+	{
+	    _hint_text = "W/S - ENTER - ESC - MOUSE";
+	}
+
+	if (menu_waiting_for_key)
+	{
+	    _hint_text = "PRESS A KEY - ESC TO CANCEL";
+	}
+
 	// * Pulsing Animation *
 	var _hint_alpha = 0.65 + sin(menu_bg_time * 2.5) * 0.25;
-	
+
 	// * Text Settings *
 	draw_set_halign(fa_center);
 	draw_set_valign(fa_middle);
@@ -138,13 +147,22 @@ draw_set_valign(fa_top);
 	draw_set_alpha(_hint_alpha * 0.5);
 	draw_set_color(c_black);
 
-	draw_text_transformed(_hint_x + 1, _hint_y + 1,"W/S - ENTER - MOUSE", 1, 1, 0);
+	draw_text_transformed(_hint_x + 1, _hint_y + 1, _hint_text, 1, 1, 0);
 
 	// * Hint Text *
 	draw_set_alpha(_hint_alpha);
-	draw_set_color(make_color_rgb(200, 185, 255));
+	draw_set_color(make_colour_rgb(200, 185, 255));
 
-	draw_text_transformed(_hint_x, _hint_y, "W/S - ENTER - MOUSE", 1, 1, 0);
+	draw_text_transformed(_hint_x, _hint_y, _hint_text, 1, 1, 0);
+
+	// * Key Binding Message *
+	if (menu_key_message_time > 0 && menu_key_message != "")
+	{
+	    draw_set_alpha(1);
+	    draw_set_color(make_colour_rgb(255, 210, 120));
+
+	    draw_text_transformed(_hint_x, _gui_h - 48, menu_key_message, 1.5, 1.5, 0);
+	}
 
 	// * Reset Draw Settings *
 	draw_set_alpha(1);

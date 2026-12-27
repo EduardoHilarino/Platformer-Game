@@ -1,14 +1,13 @@
-if (other.state != PlayerState.DEATH && other.state != PlayerState.WIN && !other.death_transition) {
-	
+if (other.state != PlayerState.DEATH && other.state != PlayerState.WIN && !other.death_transition)
+{
 	audio_play_sound(Snd_death, 0, 0, 0.6, 0,random_range(0.5, 1.5))
 	
-	// ** 1. Player Death **
+// ** 1. Player Death **
 
     // * Stop Player Movement *
     with (other)
     {
-        if (state != PlayerState.DEATH
-            && state != PlayerState.WIN)
+        if (state != PlayerState.DEATH && state != PlayerState.WIN)
         {	
 			// * Lock Player Controls *
 			death_transition = true;

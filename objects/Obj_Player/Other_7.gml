@@ -1,13 +1,14 @@
 // ** Death Transition Animation **
 
-// * Wait for Transition Controller *
-if (state == PlayerState.DEATH && death_transition)
-{
-    exit;
-}
+	// * Wait for Transition Controller *
+	if (state == PlayerState.DEATH && death_transition)
+	{
+	    exit;
+	}
 
 // ** Turn Animation **
-	if (state == PlayerState.TURN && sprite_index == Spr_Player_turn)
+
+	if (state == PlayerState.TURN && sprite_index == Spr_Player_Turn)
 	{
 	    // * Finish Turn Animation *
 	    core_turning = false;
@@ -15,6 +16,7 @@ if (state == PlayerState.DEATH && death_transition)
 
 
 // ** Death Transition Animation **
+
 	// * Wait for Transition Controller *
 		if (state == PlayerState.DEATH && death_transition)
 		{
@@ -22,7 +24,8 @@ if (state == PlayerState.DEATH && death_transition)
 		}
 
 // ** Victory Animation **
-	if (state == PlayerState.WIN && sprite_index == Spr_Player_win)
+
+	if (state == PlayerState.WIN)
 	{
 	    // * Stop Victory Animation *
 	    image_speed = 0;

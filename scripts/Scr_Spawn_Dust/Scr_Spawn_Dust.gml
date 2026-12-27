@@ -2,7 +2,13 @@
 	
 	// Spawns Dust Particles Around The Player's Feet
 	function Scr_Spawn_Dust(_x, _y, _count, _force, _direction = 0)
-	{
+	{	
+		// * Check Particle Settings *
+	    if (!global.particles_enabled)
+	    {
+	        return;
+	    }
+	
 		// * Spawn Particles *
 		repeat (_count)
 		{

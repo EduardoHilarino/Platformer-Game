@@ -2,7 +2,13 @@
 	
 	// * Spawn A Small Group Of Particles In One Direction *
 	function Scr_Spawn_Dust_Burst(_x, _y, _nx, _ny, _count , _force)
-	{
+	{	
+		// * Check Particle Settings *
+	    if (!global.particles_enabled)
+	    {
+	        return;
+	    }
+		
 		// * Surface Tangent *
 		var _tx = -_ny;
 		var _ty = _nx

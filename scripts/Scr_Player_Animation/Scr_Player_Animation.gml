@@ -16,11 +16,11 @@ function Scr_Player_Animation(_new_state)
                 break;
 
             case PlayerState.RUN:
-                _sprite_name = "Spr_Player_run";
+                _sprite_name = "Spr_Player_Run";
                 break;
 
             case PlayerState.TURN:
-                _sprite_name = "Spr_Player_turn";
+                _sprite_name = "Spr_Player_Turn";
                 break;
 
             case PlayerState.JUMP:
@@ -28,7 +28,7 @@ function Scr_Player_Animation(_new_state)
                 break;
 
             case PlayerState.FALL:
-                _sprite_name = "Spr_Player_fall";
+                _sprite_name = "Spr_Player_Fall";
                 break;
 
             case PlayerState.DASH:
@@ -36,7 +36,7 @@ function Scr_Player_Animation(_new_state)
                 break;
 
             case PlayerState.DEATH:
-                _sprite_name = "Spr_Player_death";
+                _sprite_name = "Spr_Player_Death";
                 break;
 
             case PlayerState.WIN:
@@ -44,7 +44,7 @@ function Scr_Player_Animation(_new_state)
                 break;
 				
 			case PlayerState.CLIMB:
-                _sprite_name = "Spr_Player_climb";
+                _sprite_name = "Spr_Player_Climb";
                 break;
         }
 

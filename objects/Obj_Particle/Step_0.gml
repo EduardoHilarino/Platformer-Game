@@ -1,3 +1,10 @@
+// ** Particle Settings **
+
+if (!global.particles_enabled)
+{
+	instance_destroy();
+	exit;
+}	
 
 
 // ** 1. Moviment **
